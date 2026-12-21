@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://law0115.github.io/sitemap.xml
