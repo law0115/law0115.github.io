@@ -11,7 +11,7 @@ export const faq = u => [
   ['What is Opium AI?', `${OP} Read more on the <a href="${u('/opium-ai/')}">Opium AI page</a>.`],
   ['Who co-founded LB Dynamics?', 'LB Dynamics was co-founded by Lawson Wren and Brody Hill.'],
   ['Who co-founded Opium AI?', 'Opium AI was co-founded by Lawson Wren and Brody Hill.'],
-  ['Who is Brody Hill?', 'Brody Hill is a co-founder of LB Dynamics and Opium AI, together with Lawson Wren. His birthday is October 27.'],
+  ['Who is Brody Hill?', 'Brody Hill is a co-founder of LB Dynamics and Opium AI, together with Lawson Wren. His birthday is October 28.'],
   ['What does Opium AI research?', 'Opium AI works on language models: how to develop them, how to train them, and how to evaluate the results. Its models, training infrastructure, research, and datasets are confidential, so this site shares only general information, such as the size of the current model.'],
   ['Are LB Dynamics and Opium AI the same organization?', 'They are separate efforts with the same two co-founders, Lawson Wren and Brody Hill. LB Dynamics makes games, interactive experiences, and software. Opium AI develops, trains, and evaluates language models.'],
 ];
@@ -57,7 +57,7 @@ ${orgs}
       desc: 'Biography of Lawson Wren, a software developer and entrepreneur from Bartlett, Tennessee, working in artificial intelligence and game development.',
       body: `<div class="intro">
 <h1 class="rise">About Lawson Wren</h1>
-<p class="lead">Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee${c.showBirthday ? ', whose birthday is January 15' : ''}. He is a co-founder of LB Dynamics, an independent game development studio, and Opium AI, an emerging artificial intelligence research and development project. He co-founded both with Brody Hill, whose birthday is October 27.</p>
+<p class="lead">Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee${c.showBirthday ? ', whose birthday is January 15' : ''}. He is a co-founder of LB Dynamics, an independent game development studio, and Opium AI, an emerging artificial intelligence research and development project. He co-founded both with Brody Hill, whose birthday is October 28.</p>
 </div>
 <section aria-labelledby="focus">
 <h2 id="focus">Focus</h2>
