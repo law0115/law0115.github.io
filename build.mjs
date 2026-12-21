@@ -98,7 +98,7 @@ ${list.filter(x => x.path !== '/').map(x => `<li><a href="${u(x.path)}"${x.path 
 ${p.body}
 </main>
 <footer>
-<p>Lawson Wren, Bartlett, Tennessee. Co-founder of <a href="${u('/lb-dynamics/')}">LB Dynamics</a> and <a href="${u('/opium-ai/')}">Opium AI</a>.</p>
+<p>Lawson Wren, Bartlett, Tennessee. Co-founder of <a href="${u('/lb-dynamics/')}">LB Dynamics</a> and <a href="${u('/opium-ai/')}">Opium AI</a>.${c.sameAs.person.filter(x => x.startsWith('https://github.com/')).map(x => ` <a href="${x}" rel="me">Lawson Wren on GitHub</a>`).join('')}</p>
 </footer>
 </body>
 </html>

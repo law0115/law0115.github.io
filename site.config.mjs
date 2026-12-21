@@ -12,7 +12,7 @@ export default {
   showBirthday: true,
 
   // Public profiles that really belong to each entity. Leave empty until confirmed.
-  sameAs: { person: [], lbDynamics: [], opiumAi: [] },
+  sameAs: { person: ['https://github.com/law0115'], lbDynamics: [], opiumAi: [] },
 
   // Date the site went public, and the date page content last changed (YYYY-MM-DD).
   launched: '2026-12-20',
