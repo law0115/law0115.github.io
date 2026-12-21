@@ -68,7 +68,7 @@ ${indexable ? `<meta name="robots" content="index, follow, max-snippet:-1, max-i
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a0a0b">
-${c.googleMetaToken && p.path === '/' ? `<meta name="google-site-verification" content="${esc(c.googleMetaToken)}">\n` : ''}<link rel="preload" href="${u('/assets/archivo.woff2')}" as="font" type="font/woff2" crossorigin>
+${c.googleMetaToken && p.path === '/' ? `<meta name="google-site-verification" content="${esc(c.googleMetaToken)}">\n` : ''}${c.bingMetaToken && p.path === '/' ? `<meta name="msvalidate.01" content="${esc(c.bingMetaToken)}">\n` : ''}<link rel="preload" href="${u('/assets/archivo.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${cssUrl}">
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u('/assets/apple-touch-icon.png')}">
