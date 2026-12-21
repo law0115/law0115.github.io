@@ -112,6 +112,11 @@ ${facts}
 <h1 class="rise">Opium AI</h1>
 <p class="lead">${OP} Lawson Wren is a co-founder.</p>
 </div>
+<section aria-labelledby="now">
+<h2 id="now">What Opium AI is working on now</h2>
+<div><p>Opium AI is currently building a small language model that can answer everyday questions and hold a simple conversation. It is still being trained and tested, and it is not available to the public yet.</p>
+<p>News about it will be posted in <a href="${u('/updates/')}">development updates</a>.</p></div>
+</section>
 <section aria-labelledby="research">
 <h2 id="research">What Opium AI works on</h2>
 <div><p>A language model is a program that learns patterns from text and uses them to read and write language. Opium AI’s work covers three stages.</p>
