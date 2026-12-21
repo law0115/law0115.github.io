@@ -5,7 +5,7 @@ export default {
   baseUrl: 'https://law0115.github.io',
 
   // Google Search Console (either method works).
-  googleMetaToken: '',   // the content="..." value from the HTML tag method
+  googleMetaToken: 'z-Ku5Eg7WuXrdtn7f6VELOHdmQHFwBrQCu3aTSkT_u4',   // the content="..." value from the HTML tag method
   googleHtmlFile: '',    // the file name from the HTML file method, e.g. google1234abcd.html
 
   // Set to false to leave the birthday off every page.
