@@ -9,8 +9,8 @@ export const faq = u => [
   ['What does Lawson Wren develop?', 'He develops software in two areas: games and interactive experiences through LB Dynamics, and language models through Opium AI. His fields are artificial intelligence, machine learning, language models, software engineering, and game development.'],
   ['What is LB Dynamics?', `${LB} Read more on the <a href="${u('/lb-dynamics/')}">LB Dynamics page</a>.`],
   ['What is Opium AI?', `${OP} Read more on the <a href="${u('/opium-ai/')}">Opium AI page</a>.`],
-  ['Who co-founded LB Dynamics?', 'LB Dynamics was co-founded by Lawson Wren and Brody Hill.'],
-  ['Who co-founded Opium AI?', 'Opium AI was co-founded by Lawson Wren and Brody Hill.'],
+  ['Who co-founded LB Dynamics?', 'The co-founders of LB Dynamics are Lawson Wren and Brody Hill.'],
+  ['Who co-founded Opium AI?', 'The co-founders of Opium AI are Lawson Wren and Brody Hill.'],
   ['Who is Brody Hill?', 'Brody Hill is a co-founder of LB Dynamics and Opium AI, together with Lawson Wren. His birthday is October 28.'],
   ['What does Opium AI research?', 'Opium AI works on language models: how to develop them, how to train them, and how to evaluate the results. Its models, training infrastructure, research, and datasets are confidential, so this site shares only general information, such as the size of the current model.'],
   ['Are LB Dynamics and Opium AI the same organization?', 'They are separate efforts with the same two co-founders, Lawson Wren and Brody Hill. LB Dynamics makes games, interactive experiences, and software. Opium AI develops, trains, and evaluates language models.'],
@@ -82,7 +82,7 @@ ${facts}
     },
     {
       path: '/lb-dynamics/', nav: 'LB Dynamics',
-      title: 'LB Dynamics | Game Studio Co-founded by Lawson Wren',
+      title: 'LB Dynamics | Co-founded by Lawson Wren and Brody Hill',
       desc: 'LB Dynamics is an independent game development studio co-founded by Lawson Wren and Brody Hill. It develops games, interactive experiences, and software.',
       body: `<div class="intro">
 <h1 class="rise">LB Dynamics</h1>
@@ -97,8 +97,8 @@ ${facts}
 </ul>
 </section>
 <section aria-labelledby="founder">
-<h2 id="founder">Who founded LB Dynamics?</h2>
-<div><p><a href="${u('/about/')}">Lawson Wren</a>, a software developer from Bartlett, Tennessee, and Brody Hill co-founded LB Dynamics. They are also the co-founders of <a href="${u('/opium-ai/')}">Opium AI</a>, which is a separate project focused on language models.</p></div>
+<h2 id="founder">Who are the co-founders of LB Dynamics?</h2>
+<div><p>The co-founders of LB Dynamics are <a href="${u('/about/')}">Lawson Wren</a>, a software developer from Bartlett, Tennessee, and Brody Hill. They are also the co-founders of <a href="${u('/opium-ai/')}">Opium AI</a>, which is a separate project focused on language models.</p></div>
 </section>
 <section aria-labelledby="titles">
 <h2 id="titles">Titles</h2>
@@ -107,7 +107,7 @@ ${facts}
     },
     {
       path: '/opium-ai/', nav: 'Opium AI',
-      title: 'Opium AI | Language Model Project by Lawson Wren',
+      title: 'Opium AI | Co-founded by Lawson Wren and Brody Hill',
       desc: 'Opium AI is an independent AI project co-founded by Lawson Wren and Brody Hill that develops, trains, and evaluates language models.',
       body: `<div class="intro">
 <h1 class="rise">Opium AI</h1>
@@ -132,8 +132,8 @@ ${facts}
 <div><p>Opium AI’s internal models, training infrastructure, research, datasets, and intellectual property are confidential. This site shares only what has been cleared for the public, such as the size of the current model and a few sample answers. Those are in <a href="${u('/updates/')}">development updates</a>.</p></div>
 </section>
 <section aria-labelledby="founder">
-<h2 id="founder">Who founded Opium AI?</h2>
-<div><p><a href="${u('/about/')}">Lawson Wren</a>, a software developer from Bartlett, Tennessee, and Brody Hill co-founded Opium AI. They are also the co-founders of the game studio <a href="${u('/lb-dynamics/')}">LB Dynamics</a>.</p></div>
+<h2 id="founder">Who are the co-founders of Opium AI?</h2>
+<div><p>The co-founders of Opium AI are <a href="${u('/about/')}">Lawson Wren</a>, a software developer from Bartlett, Tennessee, and Brody Hill. They are also the co-founders of the game studio <a href="${u('/lb-dynamics/')}">LB Dynamics</a>.</p></div>
 </section>`,
     },
     {
