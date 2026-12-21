@@ -16,5 +16,5 @@ export default {
 
   // Date the site went public, and the date page content last changed (YYYY-MM-DD).
   launched: '2026-12-20',
-  modified: '2026-12-20',
+  modified: '2026-12-21',
 };

@@ -11,7 +11,7 @@ export const faq = u => [
   ['What is Opium AI?', `${OP} Read more on the <a href="${u('/opium-ai/')}">Opium AI page</a>.`],
   ['Who co-founded LB Dynamics?', 'Lawson Wren is a co-founder of LB Dynamics. This site describes his role only.'],
   ['Who co-founded Opium AI?', 'Lawson Wren is a co-founder of Opium AI. This site describes his role only.'],
-  ['What does Opium AI research?', 'Opium AI works on language models: how to develop them, how to train them, and how to evaluate the results. Its models, training infrastructure, research, and datasets are confidential, so this site does not describe them in detail.'],
+  ['What does Opium AI research?', 'Opium AI works on language models: how to develop them, how to train them, and how to evaluate the results. Its models, training infrastructure, research, and datasets are confidential, so this site shares only general information, such as the size of the current model.'],
   ['Are LB Dynamics and Opium AI the same organization?', 'They are separate efforts that share a co-founder. LB Dynamics makes games, interactive experiences, and software. Opium AI develops, trains, and evaluates language models.'],
 ];
 
@@ -123,7 +123,7 @@ ${facts}
 </section>
 <section aria-labelledby="private">
 <h2 id="private">What stays confidential</h2>
-<div><p>Opium AI’s internal models, training infrastructure, research, datasets, and intellectual property are confidential. This site does not publish model details, results, or performance figures.</p></div>
+<div><p>Opium AI’s internal models, training infrastructure, research, datasets, and intellectual property are confidential. This site shares only what has been cleared for the public, such as the size of the current model and a few sample answers. Those are in <a href="${u('/updates/')}">development updates</a>.</p></div>
 </section>
 <section aria-labelledby="founder">
 <h2 id="founder">Who founded Opium AI?</h2>
@@ -146,7 +146,7 @@ ${facts}
 <section aria-labelledby="models">
 <h2 id="models">Language models at Opium AI</h2>
 <div><p>Research and development covering how language models are built, trained, and evaluated.</p>
-<p><strong>Status:</strong> ongoing and confidential. No models, datasets, or results are published here. <a href="${u('/opium-ai/')}">About Opium AI</a></p></div>
+<p><strong>Status:</strong> in development. The current model has about 384 million parameters and has not been released. <a href="${u('/updates/')}">Read the update</a> or go to <a href="${u('/opium-ai/')}">About Opium AI</a>.</p></div>
 </section>
 <section aria-labelledby="site">
 <h2 id="site">This website</h2>
@@ -162,6 +162,36 @@ ${facts}
 <h1 class="rise">Development updates</h1>
 <p class="lead">Dated notes on public work by Lawson Wren, LB Dynamics, and Opium AI, newest first.</p>
 </div>
+<section aria-labelledby="models-in-progress">
+<h2 id="models-in-progress">Opium AI is working on its own language models</h2>
+<div><p><time datetime="2026-12-21">December 21, 2026</time></p>
+<p>Opium AI is developing its own language models. The current one has about 384 million parameters. It is still in development and has not been released.</p>
+<p>Parameters are the numbers inside a model that change as it learns. Together they hold everything the model picks up about words, facts, and how sentences fit together. The largest AI systems have many billions of them, so 384 million is small. That is a deliberate place to start: a small model is quicker to test, easier to fix, and needs far less computing power to run.</p>
+<h3>What it can answer today</h3>
+<p>These are real questions put to the current model, with its answers exactly as it gave them. They were picked from a larger set because the model got them right.</p>
+<ul class="list">
+<li><strong>How do black holes form?</strong><br>“Black holes form when a massive star collapses under its own gravity.”</li>
+<li><strong>What is DNA and what does it do?</strong><br>“DNA is the small blueprint that tells us about our family and ancestry. It’s made up of four chemical bases that are arranged in a special order, and this order determines our traits, like eye color or height.”</li>
+<li><strong>What is a gene?</strong><br>“A gene is a small piece of DNA that codes for proteins.”</li>
+<li><strong>What is insulin?</strong><br>“Insulin is a hormone that helps regulate blood sugar levels.”</li>
+<li><strong>What is the immune system?</strong><br>“The immune system is the body’s natural defenses that help protect the body from infections and diseases.”</li>
+<li><strong>What is photosynthesis?</strong><br>“Photosynthesis is the process by which plants make food from sunlight, water, and air.”</li>
+<li><strong>What is a galaxy?</strong><br>“A galaxy is a massive collection of stars, gas and dust that are held together by gravity.”</li>
+</ul>
+<p>It does not get everything right. In the same session it also gave wrong answers to other questions, including some in science and history, and it can sound sure of itself when it is mistaken. Fixing that is a large part of the work ahead.</p>
+<h3>What we think it could do</h3>
+<p>These are goals for a model of this size, not finished features.</p>
+<ul class="list">
+<li><strong>Answer everyday questions.</strong> Short, clear explanations of common topics in science, history, and daily life.</li>
+<li><strong>Hold a conversation.</strong> Keep track of what was just said and answer follow-up questions sensibly.</li>
+<li><strong>Help with writing.</strong> Draft short passages, reword a sentence, or suggest ideas to start from.</li>
+<li><strong>Work from text it is given.</strong> Read a passage and answer questions about it, which is more dependable than relying on memory.</li>
+<li><strong>Run on ordinary computers.</strong> A model this small should not need a data center to be useful.</li>
+</ul>
+<p>We do not expect a model this size to match the largest AI systems at long reasoning, advanced math, or complicated programming. The aim is a small model that is useful for simple things and gets more reliable with each version.</p>
+<h3>What comes next</h3>
+<p>The next steps are more training, more testing, and fewer wrong answers. There is no release date yet. How the model is built, what it is trained on, and its internal test results stay private. When there is something people can try, it will be announced on this page. Until then, the <a href="${u('/opium-ai/')}">Opium AI page</a> explains what the project does.</p></div>
+</section>
 <section aria-labelledby="launch">
 <h2 id="launch">This website goes public</h2>
 <div><p><time datetime="${c.launched}">${niceDate(c.launched)}</time></p>
@@ -170,8 +200,8 @@ ${facts}
 </section>
 <section aria-labelledby="policy">
 <h2 id="policy">What gets posted here</h2>
-<div><p>Entries cover things that have already happened and are public: a release, an announcement, or a meaningful change to this site. Each one carries its date.</p>
-<p>Opium AI’s internal research and LB Dynamics’ unannounced work are not discussed here.</p></div>
+<div><p>Entries cover releases, announcements, progress that is ready to share, and meaningful changes to this site. Each one carries its date.</p>
+<p>Opium AI’s confidential research and LB Dynamics’ unannounced work are not discussed here.</p></div>
 </section>`,
     },
     {

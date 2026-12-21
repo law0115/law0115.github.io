@@ -117,6 +117,8 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); border-top: 1px solid var(--
 
 .list { margin: 0; padding: 0; list-style: none; max-width: 66ch; }
 p + .list { margin-top: 1rem; }
+.list + p { margin-top: 1rem; }
+p + h3 { margin-top: 2.25rem; }
 .list li { padding-block: .8rem; border-top: 1px solid var(--line); }
 strong { color: var(--bright); font-weight: 600; }
 time { color: var(--muted); }
