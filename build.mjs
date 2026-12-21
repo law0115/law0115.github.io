@@ -34,9 +34,10 @@ const entities = [
     homeLocation: { '@type': 'Place', name: 'Bartlett, Tennessee, United States', address: { '@type': 'PostalAddress', addressLocality: 'Bartlett', addressRegion: 'TN', addressCountry: 'US' } },
     worksFor: [{ '@id': id.lb }, { '@id': id.op }],
     knowsAbout: ['Artificial intelligence', 'Machine learning', 'Language models', 'Software engineering', 'Game development'],
+    sibling: { '@id': id.brody },
     ...same(c.sameAs.person),
   },
-  { '@type': 'Person', '@id': id.brody, name: 'Brody Hill', givenName: 'Brody', familyName: 'Hill', description: 'Co-founder of LB Dynamics and Opium AI.', jobTitle: 'Co-founder', worksFor: [{ '@id': id.lb }, { '@id': id.op }] },
+  { '@type': 'Person', '@id': id.brody, name: 'Brody Hill', givenName: 'Brody', familyName: 'Hill', url: abs('/brody-hill/'), description: 'Co-founder of LB Dynamics and Opium AI, from Tennessee.', jobTitle: 'Co-founder', homeLocation: { '@type': 'Place', name: 'Tennessee, United States', address: { '@type': 'PostalAddress', addressRegion: 'TN', addressCountry: 'US' } }, sibling: { '@id': id.me }, worksFor: [{ '@id': id.lb }, { '@id': id.op }] },
   { '@type': 'Organization', '@id': id.lb, name: 'LB Dynamics', url: abs('/lb-dynamics/'), description: LB, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Game development', 'Interactive experiences', 'Software'], ...same(c.sameAs.lbDynamics) },
   { '@type': 'Organization', '@id': id.op, name: 'Opium AI', url: abs('/opium-ai/'), description: OP, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Artificial intelligence', 'Language models', 'Machine learning'], ...same(c.sameAs.opiumAi) },
   { '@type': 'WebSite', '@id': id.site, name: 'Lawson Wren', url: abs('/'), inLanguage: 'en-US', publisher: { '@id': id.me } },
@@ -46,6 +47,7 @@ const list = pages(u, c);
 const pageLd = p => {
   const n = { '@type': 'WebPage', '@id': abs(p.path) + '#webpage', url: abs(p.path), name: p.title, description: p.desc, inLanguage: 'en-US', isPartOf: { '@id': id.site }, about: { '@id': id.me }, datePublished: c.launched, dateModified: c.modified };
   if (p.path === '/about/') Object.assign(n, { '@type': 'ProfilePage', dateCreated: c.launched, mainEntity: { '@id': id.me } });
+  if (p.path === '/brody-hill/') Object.assign(n, { '@type': 'ProfilePage', about: { '@id': id.brody }, mainEntity: { '@id': id.brody }, datePublished: '2026-12-21', dateCreated: '2026-12-21' });
   if (p.path === '/lb-dynamics/') n.about = n.mainEntity = { '@id': id.lb };
   if (p.path === '/opium-ai/') n.about = n.mainEntity = { '@id': id.op };
   if (p.path === '/faq/') Object.assign(n, { '@type': 'FAQPage', mainEntity: faq(u).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
@@ -73,7 +75,7 @@ ${c.googleMetaToken && p.path === '/' ? `<meta name="google-site-verification" c
 <link rel="stylesheet" href="${cssUrl}">
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u('/assets/apple-touch-icon.png')}">
-${indexable ? `<meta property="og:type" content="${p.path === '/about/' ? 'profile' : 'website'}">
+${indexable ? `<meta property="og:type" content="${['/about/', '/brody-hill/'].includes(p.path) ? 'profile' : 'website'}">
 <meta property="og:site_name" content="Lawson Wren">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
