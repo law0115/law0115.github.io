@@ -24,7 +24,7 @@ const cssUrl = u('/assets/site.css?v=' + createHash('sha256').update(css).digest
 for (const f of ['archivo.woff2', 'archivo-LICENSE.txt', 'favicon.svg', 'apple-touch-icon.png', 'share.png']) copyFileSync(join(root, 'src/assets', f), join(out, 'assets', f));
 
 // Structured data: one @id per entity, reused on every page.
-const id = { me: abs('/#lawson-wren'), lb: abs('/#lb-dynamics'), op: abs('/#opium-ai'), site: abs('/#website') };
+const id = { me: abs('/#lawson-wren'), brody: abs('/#brody-hill'), lb: abs('/#lb-dynamics'), op: abs('/#opium-ai'), site: abs('/#website') };
 const same = a => (a.length ? { sameAs: a } : {});
 const entities = [
   {
@@ -36,8 +36,9 @@ const entities = [
     knowsAbout: ['Artificial intelligence', 'Machine learning', 'Language models', 'Software engineering', 'Game development'],
     ...same(c.sameAs.person),
   },
-  { '@type': 'Organization', '@id': id.lb, name: 'LB Dynamics', url: abs('/lb-dynamics/'), description: LB, founder: { '@id': id.me }, knowsAbout: ['Game development', 'Interactive experiences', 'Software'], ...same(c.sameAs.lbDynamics) },
-  { '@type': 'Organization', '@id': id.op, name: 'Opium AI', url: abs('/opium-ai/'), description: OP, founder: { '@id': id.me }, knowsAbout: ['Artificial intelligence', 'Language models', 'Machine learning'], ...same(c.sameAs.opiumAi) },
+  { '@type': 'Person', '@id': id.brody, name: 'Brody Hill', givenName: 'Brody', familyName: 'Hill', description: 'Co-founder of LB Dynamics and Opium AI.', jobTitle: 'Co-founder', worksFor: [{ '@id': id.lb }, { '@id': id.op }] },
+  { '@type': 'Organization', '@id': id.lb, name: 'LB Dynamics', url: abs('/lb-dynamics/'), description: LB, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Game development', 'Interactive experiences', 'Software'], ...same(c.sameAs.lbDynamics) },
+  { '@type': 'Organization', '@id': id.op, name: 'Opium AI', url: abs('/opium-ai/'), description: OP, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Artificial intelligence', 'Language models', 'Machine learning'], ...same(c.sameAs.opiumAi) },
   { '@type': 'WebSite', '@id': id.site, name: 'Lawson Wren', url: abs('/'), inLanguage: 'en-US', publisher: { '@id': id.me } },
 ];
 
