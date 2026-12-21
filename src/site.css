@@ -110,8 +110,36 @@ section { padding-block: clamp(2.25rem, 5vw, 4rem); border-top: 1px solid var(--
 .tie circle { fill: var(--bright); }
 
 .orgs { display: grid; gap: 1.25rem; }
-.orgs article { padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--charcoal); border-radius: 14px; transition: background-color .35s ease; }
-.orgs article:hover { background: var(--raised); }
+.orgs article {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(160deg, var(--raised), var(--charcoal) 60%);
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 14px;
+  transition: border-color .35s ease, transform .35s ease;
+}
+
+.orgs article:hover, .orgs article:focus-within { border-color: rgb(255 255 255 / 28%); }
+.orgs h3 { padding-right: 2rem; }
+.orgs h3 a { text-decoration: none; }
+
+/* The heading link covers the whole card, so anywhere on it is clickable. */
+.orgs h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+.orgs h3::after {
+  content: "";
+  position: absolute;
+  top: clamp(1.95rem, 3.4vw, 2.7rem);
+  right: clamp(1.6rem, 3vw, 2.35rem);
+  width: .6rem;
+  height: .6rem;
+  border: solid var(--muted);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+  transition: translate .35s ease, border-color .35s ease;
+}
+
+.orgs article:hover h3::after { translate: 4px 0; border-color: var(--bright); }
 
 .list { margin: 0; padding: 0; list-style: none; max-width: 66ch; }
 p + .list { margin-top: 1rem; }
@@ -119,14 +147,15 @@ p + .list { margin-top: 1rem; }
 p + h3 { margin-top: 2.25rem; }
 .list li { padding-block: .8rem; border-top: 1px solid var(--line); }
 strong { color: var(--bright); font-weight: 600; }
-time { color: var(--muted); }
+time { color: var(--muted); font-size: .975rem; }
+::selection { background: var(--bright); color: var(--black); }
 
-footer { margin-top: 3rem; padding-block: 0 3rem; color: var(--muted); font-size: .975rem; }
+footer { margin-top: 4rem; padding-block: 0 3rem; color: var(--muted); font-size: .975rem; }
 footer p { max-width: none; padding-top: 2rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 40rem) {
   nav { width: 100%; }
-  nav ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; }
+  nav ul { gap: 0 1.35rem; }
   .facts { padding-inline: 1.15rem; }
   .facts div { grid-template-columns: 5.75rem 1fr; }
 }
@@ -134,11 +163,15 @@ footer p { max-width: none; padding-top: 2rem; border-top: 1px solid var(--line)
 @media (min-width: 56rem) {
   section { grid-template-columns: minmax(14rem, 1fr) 2.1fr; }
   .tie { display: block; }
+
+  /* Keeps the heading in view while a long section scrolls past. */
+  section:not(.wide) > h2 { position: sticky; top: 2rem; align-self: start; }
   section.wide { grid-template-columns: 1fr; }
   .orgs { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .orgs article:hover { transform: translateY(-3px); }
   .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
 
   @keyframes rise { from { transform: translateY(14px); } }
@@ -146,7 +179,7 @@ footer p { max-width: none; padding-top: 2rem; border-top: 1px solid var(--line)
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  a, .orgs article { transition: none; }
+  a, .orgs article, .orgs h3::after { transition: none; }
 
   @view-transition { navigation: none; }
 }
