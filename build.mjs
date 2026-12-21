@@ -24,7 +24,7 @@ const cssUrl = u('/assets/site.css?v=' + createHash('sha256').update(css).digest
 for (const f of ['archivo.woff2', 'archivo-LICENSE.txt', 'favicon.svg', 'apple-touch-icon.png', 'share.png']) copyFileSync(join(root, 'src/assets', f), join(out, 'assets', f));
 
 // Structured data: one @id per entity, reused on every page.
-const id = { me: abs('/#lawson-wren'), brody: abs('/#brody-hill'), lb: abs('/#lb-dynamics'), op: abs('/#opium-ai'), site: abs('/#website') };
+const id = { me: abs('/#lawson-wren'), brody: abs('/#brody-hill'), lb: abs('/#lb-dynamics'), op: abs('/#opium-ai'), hold: abs('/#lb-holdings'), site: abs('/#website') };
 const same = a => (a.length ? { sameAs: a } : {});
 const entities = [
   {
@@ -40,13 +40,14 @@ const entities = [
   { '@type': 'Person', '@id': id.brody, name: 'Brody Hill', givenName: 'Brody', familyName: 'Hill', url: abs('/brody-hill/'), description: 'Co-founder of LB Dynamics and Opium AI, from Tennessee.', jobTitle: 'Co-founder', homeLocation: { '@type': 'Place', name: 'Tennessee, United States', address: { '@type': 'PostalAddress', addressRegion: 'TN', addressCountry: 'US' } }, sibling: { '@id': id.me }, worksFor: [{ '@id': id.lb }, { '@id': id.op }] },
   { '@type': 'Organization', '@id': id.lb, name: 'LB Dynamics', url: abs('/lb-dynamics/'), description: LB, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Game development', 'Interactive experiences', 'Software'], ...same(c.sameAs.lbDynamics) },
   { '@type': 'Organization', '@id': id.op, name: 'Opium AI', url: abs('/opium-ai/'), description: OP, founder: [{ '@id': id.me }, { '@id': id.brody }], knowsAbout: ['Artificial intelligence', 'Language models', 'Machine learning'], ...same(c.sameAs.opiumAi) },
-  { '@type': 'WebSite', '@id': id.site, name: 'Lawson Wren', url: abs('/'), inLanguage: 'en-US', publisher: { '@id': id.me } },
+  { '@type': 'Organization', '@id': id.hold, name: 'LB Holdings', url: abs('/'), logo: abs('/assets/apple-touch-icon.png'), description: 'The shared name for LB Dynamics and Opium AI, co-founded by Lawson Wren and Brody Hill.', founder: [{ '@id': id.me }, { '@id': id.brody }], subOrganization: [{ '@id': id.lb }, { '@id': id.op }] },
+  { '@type': 'WebSite', '@id': id.site, name: 'LB Holdings', url: abs('/'), inLanguage: 'en-US', publisher: { '@id': id.hold } },
 ];
 
 const list = pages(u, c);
 const pageLd = p => {
-  const n = { '@type': 'WebPage', '@id': abs(p.path) + '#webpage', url: abs(p.path), name: p.title, description: p.desc, inLanguage: 'en-US', isPartOf: { '@id': id.site }, about: { '@id': id.me }, datePublished: c.launched, dateModified: c.modified };
-  if (p.path === '/about/') Object.assign(n, { '@type': 'ProfilePage', dateCreated: c.launched, mainEntity: { '@id': id.me } });
+  const n = { '@type': 'WebPage', '@id': abs(p.path) + '#webpage', url: abs(p.path), name: p.title, description: p.desc, inLanguage: 'en-US', isPartOf: { '@id': id.site }, about: { '@id': id.hold }, datePublished: c.launched, dateModified: c.modified };
+  if (p.path === '/about/') Object.assign(n, { '@type': 'ProfilePage', dateCreated: c.launched, about: { '@id': id.me }, mainEntity: { '@id': id.me } });
   if (p.path === '/brody-hill/') Object.assign(n, { '@type': 'ProfilePage', about: { '@id': id.brody }, mainEntity: { '@id': id.brody }, datePublished: '2026-12-21', dateCreated: '2026-12-21' });
   if (p.path === '/lb-dynamics/') n.about = n.mainEntity = { '@id': id.lb };
   if (p.path === '/opium-ai/') n.about = n.mainEntity = { '@id': id.op };
@@ -54,7 +55,7 @@ const pageLd = p => {
   const graph = [n, ...entities];
   if (p.path !== '/') {
     n.breadcrumb = { '@id': abs(p.path) + '#breadcrumb' };
-    graph.push({ '@type': 'BreadcrumbList', '@id': abs(p.path) + '#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Lawson Wren', item: abs('/') }, { '@type': 'ListItem', position: 2, name: p.nav, item: abs(p.path) }] });
+    graph.push({ '@type': 'BreadcrumbList', '@id': abs(p.path) + '#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'LB Holdings', item: abs('/') }, { '@type': 'ListItem', position: 2, name: p.nav, item: abs(p.path) }] });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 };
@@ -76,21 +77,21 @@ ${c.googleMetaToken && p.path === '/' ? `<meta name="google-site-verification" c
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${u('/assets/apple-touch-icon.png')}">
 ${indexable ? `<meta property="og:type" content="${['/about/', '/brody-hill/'].includes(p.path) ? 'profile' : 'website'}">
-<meta property="og:site_name" content="Lawson Wren">
+<meta property="og:site_name" content="LB Holdings">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${abs(p.path)}">
 <meta property="og:image" content="${abs('/assets/share.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lawson Wren, software developer, Bartlett, Tennessee. Co-founder of LB Dynamics and Opium AI.">
+<meta property="og:image:alt" content="LB Holdings: LB Dynamics and Opium AI. Co-founded by Lawson Wren and Brody Hill.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${pageLd(p)}</script>
 ` : ''}</head>
 <body${p.cls ? ` class="${p.cls}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="brand" href="${u('/')}">Lawson Wren</a>
+<a class="brand" href="${u('/')}">LB Holdings</a>
 <nav aria-label="Main">
 <ul>
 ${list.filter(x => x.path !== '/').map(x => `<li><a href="${u(x.path)}"${x.path === p.path ? ' aria-current="page"' : ''}>${x.nav}</a></li>`).join('\n')}
@@ -101,16 +102,16 @@ ${list.filter(x => x.path !== '/').map(x => `<li><a href="${u(x.path)}"${x.path 
 ${p.body}
 </main>
 <footer>
-<p>Lawson Wren, Bartlett, Tennessee. Co-founder of <a href="${u('/lb-dynamics/')}">LB Dynamics</a> and <a href="${u('/opium-ai/')}">Opium AI</a>.${c.sameAs.person.filter(x => x.startsWith('https://github.com/')).map(x => ` <a href="${x}" rel="me">Lawson Wren on GitHub</a>`).join('')}</p>
+<p>LB Holdings: <a href="${u('/lb-dynamics/')}">LB Dynamics</a> and <a href="${u('/opium-ai/')}">Opium AI</a>. Co-founded by <a href="${u('/about/')}">Lawson Wren</a> and <a href="${u('/brody-hill/')}">Brody Hill</a>.${c.sameAs.person.filter(x => x.startsWith('https://github.com/')).map(x => ` <a href="${x}" rel="me">Lawson Wren on GitHub</a>`).join('')}</p>
 </footer>
 </body>
 </html>
 `;
 
 for (const p of list) save(p.path.slice(1) + 'index.html', html(p));
-save('404.html', html({ path: '/404.html', title: 'Page not found | Lawson Wren', desc: 'This page does not exist on Lawson Wren’s website.', body: `<div class="intro">
+save('404.html', html({ path: '/404.html', title: 'Page not found | LB Holdings', desc: 'This page does not exist on the LB Holdings website.', body: `<div class="intro">
 <h1>Page not found</h1>
-<p class="lead">There is nothing at this address. Try the <a href="${u('/')}">homepage</a> or the <a href="${u('/about/')}">biography</a>.</p>
+<p class="lead">There is nothing at this address. Try the <a href="${u('/')}">homepage</a> or the <a href="${u('/faq/')}">FAQ</a>.</p>
 </div>` }, false));
 save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -44,7 +44,7 @@ for (const loc of locs) {
   const ids = new Set(g.map(n => n['@id']));
   JSON.stringify(g, (k, v) => { if (v && typeof v === 'object' && Object.keys(v).join() === '@id') ok(ids.has(v['@id']), `${path}: dangling @id ${v['@id']}`); return v; });
   for (const t of ['Person', 'WebSite']) ok(g.some(n => n['@type'] === t), `${path}: no ${t} entity`);
-  ok(g.filter(n => n['@type'] === 'Organization' && n.founder).length === 2, `${path}: founder relationships missing`);
+  ok(g.filter(n => n['@type'] === 'Organization' && n.founder).length === 3, `${path}: founder relationships missing`);
 }
 for (const loc of locs) ok(linked.has(pathOf(loc)), `${loc}: no internal links point here`);
 const robots = readFileSync(join(docs, 'robots.txt'), 'utf8');

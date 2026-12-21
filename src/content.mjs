@@ -4,7 +4,8 @@ export const OP = 'Opium AI is an independent artificial intelligence research a
 const niceDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export const faq = u => [
-  ['Who is Lawson Wren?', `Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee. He is a co-founder of LB Dynamics, an independent game development studio, and Opium AI, an artificial intelligence research and development project. The <a href="${u('/about/')}">about page</a> has his full biography.`],
+  ['What is LB Holdings?', 'LB Holdings is the shared name for two independent organizations co-founded by Lawson Wren and Brody Hill: LB Dynamics, a game development studio, and Opium AI, a language model project.'],
+  ['Who is Lawson Wren?', `Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee. He is a co-founder of LB Dynamics, an independent game development studio, and Opium AI, an artificial intelligence research and development project. <a href="${u('/about/')}">His page</a> has a full biography.`],
   ['Where is Lawson Wren from?', 'Lawson Wren is from Bartlett, Tennessee, in the United States.'],
   ['What does Lawson Wren develop?', 'He develops software in two areas: games and interactive experiences through LB Dynamics, and language models through Opium AI. His fields are artificial intelligence, machine learning, language models, software engineering, and game development.'],
   ['What is LB Dynamics?', `${LB} Read more on the <a href="${u('/lb-dynamics/')}">LB Dynamics page</a>.`],
@@ -30,33 +31,36 @@ export const pages = (u, c) => {
   return [
     {
       path: '/', nav: 'Home', cls: 'home',
-      title: 'Lawson Wren | Software Developer in Bartlett, Tennessee',
-      desc: 'Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee, and a co-founder of LB Dynamics and Opium AI.',
+      title: 'LB Holdings | LB Dynamics and Opium AI',
+      desc: 'LB Holdings is the home of LB Dynamics, a game development studio, and Opium AI, a language model project, co-founded by Lawson Wren and Brody Hill.',
       body: `<div class="intro">
-<h1 class="rise">Lawson Wren</h1>
-<div class="split">
-<div><p class="lead">Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee. He is a co-founder of <a href="${u('/lb-dynamics/')}">LB Dynamics</a>, an independent game development studio, and <a href="${u('/opium-ai/')}">Opium AI</a>, an artificial intelligence research and development project. He started both with his brother and co-founder, <a href="${u('/brody-hill/')}">Brody Hill</a>.</p>
-<p class="lead"><a href="${u('/about/')}">Read his biography</a></p></div>
-${facts}
-</div>
+<h1 class="rise">LB Holdings</h1>
+<p class="lead">LB Holdings is the home of two independent organizations: <a href="${u('/lb-dynamics/')}">LB Dynamics</a>, which makes games, and <a href="${u('/opium-ai/')}">Opium AI</a>, which develops language models. Both were co-founded by brothers Lawson Wren and Brody Hill.</p>
 </div>
 <section class="wide" aria-labelledby="orgs">
-<h2 id="orgs">Co-founder of two organizations</h2>
-<svg class="tie" viewBox="0 0 1200 90" role="img" aria-label="Diagram: Lawson Wren connects to LB Dynamics and to Opium AI as a co-founder of both"><path d="M600 8C600 60 300 30 300 82M600 8C600 60 900 30 900 82"/><circle cx="600" cy="8" r="6"/><circle cx="300" cy="82" r="5"/><circle cx="900" cy="82" r="5"/></svg>
+<h2 id="orgs">Two organizations</h2>
+<svg class="tie" viewBox="0 0 1200 90" role="img" aria-label="Diagram: LB Holdings connects to LB Dynamics and to Opium AI"><path d="M600 8C600 60 300 30 300 82M600 8C600 60 900 30 900 82"/><circle cx="600" cy="8" r="6"/><circle cx="300" cy="82" r="5"/><circle cx="900" cy="82" r="5"/></svg>
 ${orgs}
 </section>
+<section class="wide" aria-labelledby="founders">
+<h2 id="founders">The co-founders</h2>
+<div class="orgs">
+<article><h3><a href="${u('/about/')}">Lawson Wren</a></h3><p>Software developer and technology entrepreneur from Bartlett, Tennessee. Co-founder of LB Dynamics and Opium AI.</p></article>
+<article><h3><a href="${u('/brody-hill/')}">Brody Hill</a></h3><p>Co-founder of LB Dynamics and Opium AI, from Tennessee. Works on games, design, AI, and the business side.</p></article>
+</div>
+</section>
 <section aria-labelledby="work">
-<h2 id="work">What he works on</h2>
-<div><p>His work focuses on artificial intelligence, language model development, machine learning, software engineering, and interactive digital experiences. The two organizations split that work: games and interactive software at LB Dynamics, language models at Opium AI.</p>
+<h2 id="work">What is happening now</h2>
+<div><p>Opium AI is training and testing a small language model. LB Dynamics has not announced any titles on this site yet.</p>
 <p>The <a href="${u('/projects/')}">projects page</a> lists what is public, <a href="${u('/updates/')}">development updates</a> records changes as they happen, and the <a href="${u('/faq/')}">FAQ</a> answers common questions directly.</p></div>
 </section>`,
     },
     {
-      path: '/about/', nav: 'About',
-      title: 'About Lawson Wren, Co-founder of LB Dynamics and Opium AI',
+      path: '/about/', nav: 'Lawson Wren',
+      title: 'Lawson Wren | Software Developer in Bartlett, Tennessee',
       desc: 'Biography of Lawson Wren, a software developer and entrepreneur from Bartlett, Tennessee, working in artificial intelligence and game development.',
       body: `<div class="intro">
-<h1 class="rise">About Lawson Wren</h1>
+<h1 class="rise">Lawson Wren</h1>
 <p class="lead">Lawson Wren is a software developer and technology entrepreneur from Bartlett, Tennessee${c.showBirthday ? ', whose birthday is January 15' : ''}. He is a co-founder of LB Dynamics, an independent game development studio, and Opium AI, an emerging artificial intelligence research and development project. He co-founded both with his brother, <a href="${u('/brody-hill/')}">Brody Hill</a>.</p>
 </div>
 <section aria-labelledby="focus">
@@ -77,7 +81,7 @@ ${facts}
 </section>
 <section aria-labelledby="which">
 <h2 id="which">Is this the right Lawson Wren?</h2>
-<div><p>This site is about the Lawson Wren from Bartlett, Tennessee, who co-founded LB Dynamics and Opium AI. Information about anyone else with the same name does not apply to him.</p></div>
+<div><p>This page is about the Lawson Wren from Bartlett, Tennessee, who co-founded LB Dynamics and Opium AI. Information about anyone else with the same name does not apply to him.</p></div>
 </section>`,
     },
     {
@@ -174,20 +178,20 @@ ${facts}
     },
     {
       path: '/projects/', nav: 'Projects',
-      title: 'Projects by Lawson Wren: Games, Language Models, Software',
-      desc: 'The public project list for Lawson Wren: game development at LB Dynamics, language model research at Opium AI, and this website.',
+      title: 'Projects from LB Holdings: Games and Language Models',
+      desc: 'The public project list for LB Holdings: game development at LB Dynamics, language model research at Opium AI, and this website.',
       body: `<div class="intro">
 <h1 class="rise">Projects</h1>
-<p class="lead">Lawson Wren’s work falls into two ongoing efforts, plus this website. Each entry says what it is and how much of it is public.</p>
+<p class="lead">LB Holdings covers two ongoing efforts, plus this website. Each entry says what it is and how much of it is public.</p>
 </div>
 <section aria-labelledby="games">
 <h2 id="games">Games at LB Dynamics</h2>
-<div><p>Video games, interactive experiences, and software for multiple platforms, developed by the independent studio Lawson co-founded with Brody Hill.</p>
+<div><p>Video games, interactive experiences, and software for multiple platforms, developed by the independent studio co-founded by Lawson Wren and Brody Hill.</p>
 <p><strong>Status:</strong> ongoing. No titles are announced on this site yet. <a href="${u('/lb-dynamics/')}">About LB Dynamics</a></p></div>
 </section>
 <section aria-labelledby="models">
 <h2 id="models">Language models at Opium AI</h2>
-<div><p>Research and development covering how language models are built, trained, and evaluated, at the project Lawson co-founded with Brody Hill.</p>
+<div><p>Research and development covering how language models are built, trained, and evaluated, at the project co-founded by Lawson Wren and Brody Hill.</p>
 <p><strong>Status:</strong> in development. The current model has about 384 million parameters and has not been released. <a href="${u('/updates/')}">Read the update</a> or go to <a href="${u('/opium-ai/')}">About Opium AI</a>.</p></div>
 </section>
 <section aria-labelledby="site">
@@ -198,12 +202,17 @@ ${facts}
     },
     {
       path: '/updates/', nav: 'Updates',
-      title: 'Development Updates from Lawson Wren',
-      desc: 'Dated, factual development updates from Lawson Wren about LB Dynamics, Opium AI, and this website, including what will and will not be posted.',
+      title: 'Development Updates from LB Holdings',
+      desc: 'Dated, factual development updates from LB Holdings about LB Dynamics, Opium AI, and this website, including what will and will not be posted.',
       body: `<div class="intro">
 <h1 class="rise">Development updates</h1>
-<p class="lead">Dated notes on public work by Lawson Wren, LB Dynamics, and Opium AI, newest first.</p>
+<p class="lead">Dated notes on public work at LB Dynamics and Opium AI, newest first.</p>
 </div>
+<section aria-labelledby="rebrand">
+<h2 id="rebrand">The site is now LB Holdings</h2>
+<div><p><time datetime="2026-12-21">December 21, 2026</time></p>
+<p>This site started as Lawson Wren’s own website. It now covers both co-founders and both organizations, so it has a shared name: LB Holdings. <a href="${u('/about/')}">Lawson Wren</a> and <a href="${u('/brody-hill/')}">Brody Hill</a> each have a page, and LB Dynamics and Opium AI keep their own names.</p></div>
+</section>
 <section aria-labelledby="models-in-progress">
 <h2 id="models-in-progress">Opium AI is working on its own language models</h2>
 <div><p><time datetime="2026-12-21">December 21, 2026</time></p>
@@ -248,11 +257,11 @@ ${facts}
     },
     {
       path: '/faq/', nav: 'FAQ',
-      title: 'Lawson Wren FAQ: LB Dynamics and Opium AI Questions',
-      desc: 'Answers about Lawson Wren of Bartlett, Tennessee: who he is, what he develops, what LB Dynamics and Opium AI are, and who co-founded them.',
+      title: 'LB Holdings FAQ: LB Dynamics and Opium AI Questions',
+      desc: 'Answers about LB Holdings, LB Dynamics, and Opium AI, and about their co-founders, Lawson Wren and Brody Hill of Tennessee.',
       body: `<div class="intro">
 <h1 class="rise">Frequently asked questions</h1>
-<p class="lead">Short answers about Lawson Wren, LB Dynamics, and Opium AI.</p>
+<p class="lead">Short answers about LB Holdings, its two organizations, and their co-founders.</p>
 </div>
 ${faq(u).map(([q, a]) => `<section>
 <h2>${q}</h2>

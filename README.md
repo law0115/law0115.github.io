@@ -1,6 +1,6 @@
-# Lawson Wren website
+# LB Holdings website
 
-Source for the personal website of Lawson Wren, software developer and co-founder of LB Dynamics and Opium AI.
+Source for the LB Holdings website, covering LB Dynamics, Opium AI, and their co-founders, Lawson Wren and Brody Hill.
 
 The site is plain HTML and CSS with no client-side JavaScript, cookies, analytics, or third-party requests. GitHub Pages serves the `docs/` folder.
 
